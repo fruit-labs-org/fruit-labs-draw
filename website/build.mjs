@@ -90,7 +90,7 @@ ${heads.length > 1 ? `<nav class="toc" aria-label="On this page"><p>On this page
 </header>
 ${main}
 <footer class="foot">
-  <div class="foot-brand">${logo(root, 30)}<p>Sketch ideas. Build diagrams.<br>A free and open source, offline whiteboard that any AI agent with MCP can draw on.</p><p class="small">Version ${version} · © Fruit Labs. Part of the Fruit Labs family, with <a href="https://design.fruitlabs.online">Fruit Design</a>.</p><p class="small"><a href="${REPO}/blob/main/LICENSE">MIT licence</a>, © Fruit Labs. The Fruit Draw name and logo are protected trademarks.</p></div>
+  <div class="foot-brand">${logo(root, 30)}<p>Sketch ideas. Build diagrams.<br>A free and open source, offline whiteboard that any AI agent with MCP can draw on.</p><p class="small">Version ${version} · © Fruit Labs.</p><p class="small"><a href="${REPO}/blob/main/LICENSE">MIT licence</a>, © Fruit Labs. The Fruit Draw name and logo are protected trademarks.</p></div>
   <nav aria-label="Footer">
     <div><strong>Product</strong><a href="${root}">Home</a><a href="${root}download/">Download</a><a href="${root}docs/privacy/">Privacy</a></div>
     <div><strong>Docs</strong><a href="${root}docs/">Getting started</a><a href="${root}docs/shortcuts/">Shortcuts</a><a href="${root}docs/faq/">FAQ</a></div>

@@ -1,15 +1,15 @@
 // Every page of the site, in order. Docs pages are in pages/docs.mjs, the homepage in pages/home.mjs.
 import { home } from "./pages/home.mjs";
 import { docPages, GROUPS } from "./pages/docs.mjs";
-import { icon, REPO, scribble } from "./lib.mjs";
+import { icon, logoMark, REPO, scribble } from "./lib.mjs";
 
 export { GROUPS };
 
 // Names must match `artifactName` in package.json.
 const PLATFORMS = [
-  { name: "macOS", ic: "Laptop", color: "ink", note: "Apple Silicon and Intel", builds: [["Apple Silicon", "mac-arm64.dmg"], ["Intel", "mac-x64.dmg"]] },
-  { name: "Windows", ic: "Monitor", color: "blueberry", note: "x64 and ARM64", builds: [["x64 (Intel and AMD)", "windows-x64.exe"], ["ARM64", "windows-arm64.exe"]] },
-  { name: "Linux", ic: "Terminal", color: "kiwi", note: "AppImage or .deb, x64 and ARM64", builds: [["x64 AppImage", "linux-x86_64.AppImage"], ["x64 .deb", "linux-amd64.deb"], ["ARM64 AppImage", "linux-arm64.AppImage"], ["ARM64 .deb", "linux-arm64.deb"]] },
+  { name: "macOS", logo: "apple", color: "ink", note: "Apple Silicon and Intel", builds: [["Apple Silicon", "M1 and newer", "mac-arm64.dmg"], ["Intel", "Older Macs", "mac-x64.dmg"]] },
+  { name: "Windows", logo: "windows", color: "blueberry", note: "64-bit installer", builds: [["x64", "Intel and AMD", "windows-x64.exe"], ["ARM64", "Windows on ARM", "windows-arm64.exe"]] },
+  { name: "Linux", logo: "linux", color: "kiwi", note: "AppImage or .deb", builds: [["x64", "AppImage", "linux-x86_64.AppImage"], ["x64", "Debian, Ubuntu", "linux-amd64.deb"], ["ARM64", "AppImage", "linux-arm64.AppImage"], ["ARM64", "Debian, Ubuntu", "linux-arm64.deb"]] },
 ];
 
 const download = {
@@ -22,8 +22,8 @@ const download = {
   <p class="lead">Free and open source, with no account. Pick your computer below.</p>
 </section>
 <div class="platform-grid">
-${PLATFORMS.map((p) => `<div class="card platform"><span class="tile ${p.color}">${icon(p.ic)}</span><strong>${p.name}</strong><p>${p.note}</p>
-<div class="dl">${p.builds.map(([label, file]) => `<a class="btn" href="${release}/Fruit-Draw-${file}">${icon("Download", 16)}<span>${label}</span></a>`).join("")}</div></div>`).join("")}
+${PLATFORMS.map((p) => `<div class="card platform"><div class="platform-head"><span class="tile ${p.color}">${logoMark(p.logo)}</span><div><strong>${p.name}</strong><p>${p.note}</p></div></div>
+<ul class="dl">${p.builds.map(([label, hint, file]) => `<li><a href="${release}/Fruit-Draw-${file}"><span><b>${label}</b><small>${hint}</small></span><em>.${file.split(".").pop()}</em>${icon("Download", 18)}</a></li>`).join("")}</ul></div>`).join("")}
 </div>
 <section class="block narrow">
   <h2>Opening it the first time</h2>

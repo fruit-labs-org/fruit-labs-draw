@@ -212,7 +212,12 @@ a.card { transition: transform .2s, box-shadow .2s; } a.card:hover { transform: 
 .crumb { margin: 0 0 10px; font-size: 14px; font-weight: 700; opacity: .8; }
 .phead code { background: rgba(0,0,0,.14); }
 .platform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.platform .dl { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; } .platform .btn { width: 100%; }
+.platform-head { display: flex; align-items: center; gap: 14px; } .platform-head .tile { margin: 0; } .platform-head p { margin: 0; }
+.dl { list-style: none; margin: 20px 0 0; padding: 0; }
+.dl li { border-top: 1px solid var(--fd-separator); }
+.dl a { display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-radius: 12px; color: var(--fd-label); text-decoration: none; }
+.dl a:hover { background: var(--fd-fill); } .dl a span { flex: 1; display: flex; flex-direction: column; line-height: 1.35; }
+.dl small { font-size: 13px; color: var(--fd-label-2); } .dl em { font: 600 12px ui-monospace, monospace; color: var(--fd-label-2); } .dl svg { color: var(--fd-accent-ink); }
 .block.narrow { padding-top: 72px; } .block.narrow > h2 { font-size: clamp(30px, 3.6vw, 44px); }
 
 /* Docs layout */

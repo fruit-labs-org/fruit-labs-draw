@@ -419,5 +419,5 @@ ${steps([
 <h2>Can my agent see all my boards?</h2><p>While <b>Allow agents</b> is on, yes: it can list and read them. Turn it off when you don't want that.</p>
 <h2>Which systems does it run on?</h2><p>macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (x64 and ARM64, as AppImage or .deb).</p>
 <h2>Can I open files from other whiteboard apps?</h2><p>Fruit Draw opens <code>.fruitdraw</code> files, and older <code>.fdraw</code> and <code>.fboard</code> files. For diagrams from elsewhere, paste Mermaid into <b>Diagram from text</b>.</p>
-<h2>Who makes it?</h2><p>Fruit Labs, the team behind <a href="https://design.fruitlabs.online">Fruit Design</a>. The drawing engine is also open source under the MIT licence; the notices ship with the app.</p>`),
+<h2>Who makes it?</h2><p>Fruit Labs. The drawing engine is also open source under the MIT licence; the notices ship with the app.</p>`),
 ];

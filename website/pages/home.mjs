@@ -1,4 +1,4 @@
-import { AGENTS, icon, prompt, REPO, scribble, shot, tabs } from "../lib.mjs";
+import { AGENTS, icon, logoMark, prompt, REPO, scribble, shot, tabs } from "../lib.mjs";
 
 const SETUP_PROMPT = "Read my Fruit Draw board, then sketch the architecture of this project on it.";
 
@@ -132,9 +132,9 @@ db ellipse 1060,120 200x96 "Postgres" orange</pre>
 <section class="block">
   <h2>For every computer</h2>
   <div class="platforms">
-    <a class="card" href="${root}download/"><span class="tile ink">${icon("Laptop")}</span><strong>macOS</strong><p>Apple Silicon and Intel</p></a>
-    <a class="card" href="${root}download/"><span class="tile blueberry">${icon("Monitor")}</span><strong>Windows</strong><p>x64 and ARM64</p></a>
-    <a class="card" href="${root}download/"><span class="tile kiwi">${icon("Terminal")}</span><strong>Linux</strong><p>AppImage and .deb, x64 and ARM64</p></a>
+    <a class="card" href="${root}download/"><span class="tile ink">${logoMark("apple")}</span><strong>macOS</strong><p>Apple Silicon and Intel</p></a>
+    <a class="card" href="${root}download/"><span class="tile blueberry">${logoMark("windows")}</span><strong>Windows</strong><p>x64 and ARM64</p></a>
+    <a class="card" href="${root}download/"><span class="tile kiwi">${logoMark("linux")}</span><strong>Linux</strong><p>AppImage and .deb, x64 and ARM64</p></a>
   </div>
 </section>
 
