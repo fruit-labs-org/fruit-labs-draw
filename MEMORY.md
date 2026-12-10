@@ -5,13 +5,12 @@ _Last updated: 2026-12-11 by Claude_
 Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP, macOS first, Windows and Linux later.
 
 ## In progress
-- [ ] v1.0.0 open source release: public repo fruit-labs-org/fruit-labs-draw (account ms-vishwanath), installers built on the Mac and uploaded to the GitHub release. Website links to them but is not deployed.
+- Nothing. v1.0.0 is public and https://draw.fruitlabs.online is live (2026-12-11).
 
 ## Next steps
-1. When asked: deploy `website/out` to draw.fruitlabs.online.
-2. Test the Windows and Linux installers on real machines.
-3. Later: Apple signing/notarising and a Windows certificate (installers are unsigned; Mac is ad-hoc signed).
-4. Untested by hand: Open/Save dialogs, one-click connect for Claude Code and Codex.
+1. Test the Intel Mac, Windows and Linux installers on real machines.
+2. Later: Apple signing/notarising and a Windows certificate.
+3. Site changes: `npm run site`, then `wrangler deploy` in `website/` (ask first).
 
 ## Decisions
 - 2026-12-11: Free and open source, MIT + TRADEMARK.md like Fruit Design. Release workflow is manual-only so it does not overwrite locally built installers.
