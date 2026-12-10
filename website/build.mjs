@@ -8,6 +8,7 @@ import { esc, icon, REPO, scribble } from "./lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "out");
+const SITE = "https://draw.fruitlabs.online";
 const release = (process.env.RELEASE_BASE || `${REPO}/releases/latest/download`).replace(/\/$/, "");
 const { version } = JSON.parse(readFileSync(join(here, "../package.json"), "utf8"));
 
@@ -67,7 +68,13 @@ ${heads.length > 1 ? `<nav class="toc" aria-label="On this page"><p>On this page
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Fruit Draw"><meta property="og:url" content="${SITE}/${path}">
+<meta property="og:image" content="${SITE}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${SITE}/${path}">
+<script type="application/ld+json">${JSON.stringify(kind === "home" ? [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Fruit Draw", url: `${SITE}/` },
+  { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Fruit Draw", description, url: `${SITE}/`, image: `${SITE}/assets/og.jpg`, applicationCategory: "DesignApplication", operatingSystem: "macOS, Windows, Linux", softwareVersion: version, downloadUrl: `${SITE}/download/`, license: `${REPO}/blob/main/LICENSE`, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: "Fruit Labs" } },
+] : { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${SITE}/${path}` })}</script>
 <script>try{var t=localStorage.getItem("fdraw-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="${root}assets/favicon.ico" sizes="48x48"><link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png"><link rel="manifest" href="${root}assets/site.webmanifest">
@@ -103,6 +110,7 @@ ${main}
   <div class="results" role="listbox" aria-label="Results"></div>
 </dialog>
 <script src="${root}assets/site.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6bd46cb060b84a7b9a60c5efa467e4aa"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>`;
 };
@@ -119,9 +127,11 @@ for (const page of pages) {
   index.push({ title: page.nav || page.title, group: page.group || "", path: page.path, sections, text: plain(main).slice(0, 4000) });
 }
 writeFileSync(join(out, "search.json"), JSON.stringify(index));
+writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${SITE}/${p.path}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 cpSync(join(out, "assets/_headers"), join(out, "_headers"));
 // Served for any unknown address, at any depth, so its links start at the site root.
 writeFileSync(join(out, "404.html"), layout({ path: "", kind: "page", title: "Page not found | Fruit Draw", description: "This page does not exist.",
   body: () => `<section class="phead big on-tangerine"><h1>Page not found</h1><p class="lead">That address has nothing on it.</p></section><p class="more"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/download/">Download</a></p>` })
-  .replace(/(href|src)="\.\//g, '$1="/').replace('data-root="./"', 'data-root="/"'));
+  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/(href|src)="\.\//g, '$1="/').replace('data-root="./"', 'data-root="/"'));
 console.log(`built ${pages.length} pages into website/out (downloads from ${release})`);

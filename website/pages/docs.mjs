@@ -378,6 +378,7 @@ ${prompt("Start on the first item in Now. When it's done, move it to a Done fram
 <p>Fruit Draw is free and open source under the MIT licence, so you can check what it does in the <a href="${REPO}">source code</a>.</p>
 <h2>No network, no account</h2>
 <p>Fruit Draw makes no network requests. There's no account, no cloud sync, no analytics and no tracking. It works the same with Wi-Fi off.</p>
+<p>This website (not the app) uses Cloudflare Web Analytics to count visits. It uses no cookies.</p>
 <h2>Where boards are kept</h2>
 <p>Boards are saved inside the app's own data folder on your computer. <code>.fruitdraw</code> files go wherever you save them. Agent exports go to <b>Documents/Fruit Draw</b>.</p>
 <h2>Agent access</h2>
