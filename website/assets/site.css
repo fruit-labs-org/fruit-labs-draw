@@ -306,3 +306,4 @@ table.doc td:first-child { font-weight: 600; } table.doc code { white-space: now
   .scrawl { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+.unsigned { margin: 14px 0 0; max-width: 34em; font-size: 14px; color: var(--fd-label-2); }

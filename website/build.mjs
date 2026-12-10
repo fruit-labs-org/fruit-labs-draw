@@ -119,4 +119,9 @@ for (const page of pages) {
   index.push({ title: page.nav || page.title, group: page.group || "", path: page.path, sections, text: plain(main).slice(0, 4000) });
 }
 writeFileSync(join(out, "search.json"), JSON.stringify(index));
+cpSync(join(out, "assets/_headers"), join(out, "_headers"));
+// Served for any unknown address, at any depth, so its links start at the site root.
+writeFileSync(join(out, "404.html"), layout({ path: "", kind: "page", title: "Page not found | Fruit Draw", description: "This page does not exist.",
+  body: () => `<section class="phead big on-tangerine"><h1>Page not found</h1><p class="lead">That address has nothing on it.</p></section><p class="more"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/download/">Download</a></p>` })
+  .replace(/(href|src)="\.\//g, '$1="/').replace('data-root="./"', 'data-root="/"'));
 console.log(`built ${pages.length} pages into website/out (downloads from ${release})`);

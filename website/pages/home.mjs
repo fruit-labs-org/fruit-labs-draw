@@ -43,6 +43,7 @@ export const home = {
       <a class="btn big" href="${root}download/">${icon("Download", 18)}<span>Download</span></a>
       <a class="btn big soft" href="${root}docs/connect/">${icon("Plug", 18)}<span>Connect your agent</span></a>
     </div>
+    <p class="unsigned">The installers are not signed yet, so your computer warns you the first time. <a href="${root}docs/install/">How to open it</a></p>
   </div>
   <div class="hero-chat" aria-hidden="true">
     <div class="glass chat">
