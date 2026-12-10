@@ -1,0 +1,30 @@
+# Manual run: builds every installer for the chosen tag into a draft release.
+name: release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, args: "--mac --x64 --arm64" }
+          - { os: windows-latest, args: "--win --x64 --arm64" }
+          - { os: ubuntu-latest, args: "--linux --x64 --arm64" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Upload to the draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" || true
+          gh release upload "$GITHUB_REF_NAME" release/Fruit-Draw-* --clobber
