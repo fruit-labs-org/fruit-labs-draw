@@ -1,0 +1,22 @@
+# Manual run: builds the Microsoft Store packages and keeps them as a workflow artifact.
+# The Store signs them, so no certificate is needed. Does not touch releases.
+name: store
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  appx:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx electron-builder --win appx --x64 --arm64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-packages
+          path: release/*.appx
+          if-no-files-found: error

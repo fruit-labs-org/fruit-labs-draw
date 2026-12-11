@@ -104,6 +104,18 @@
       "artifactName": "Fruit-Draw-linux-${arch}.${ext}",
       "category": "Graphics",
       "maintainer": "Fruit Labs"
+    },
+    "appx": {
+      "identityName": "FruitLabs.FruitDraw",
+      "publisher": "CN=4C499537-EAD5-4B8F-ADEF-CCA357E6E735",
+      "publisherDisplayName": "Fruit Labs",
+      "applicationId": "FruitDraw",
+      "displayName": "Fruit Draw",
+      "backgroundColor": "#FF5A36",
+      "languages": [
+        "en-US"
+      ],
+      "artifactName": "Fruit-Draw-store-${arch}.${ext}"
     }
   },
   "author": "Fruit Labs",

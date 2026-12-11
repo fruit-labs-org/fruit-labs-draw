@@ -5,7 +5,8 @@ _Last updated: 2026-12-11 by Claude_
 Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP, macOS first, Windows and Linux later.
 
 ## In progress
-- Nothing. v1.0.0 is public and https://draw.fruitlabs.online is live (2026-12-11).
+- [ ] Microsoft Store (Windows): app reserved (Store ID 9MTCZG3Q8XPN, publisher "Fruit Labs"). `appx` config, `build/appx/` tiles and `.github/workflows/store.yml` added locally, uncommitted and never built. Needs commit + push (ask), run workflow, upload packages, fill listing, test MCP on a real Windows PC.
+- v1.0.0 is public and https://draw.fruitlabs.online is live (2026-12-11).
 
 ## Next steps
 1. Test the Intel Mac, Windows and Linux installers on real machines.
@@ -13,6 +14,7 @@ Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP
 3. Site changes: `npm run site`, then `wrangler deploy` in `website/` (ask first).
 
 ## Decisions
+- 2026-12-11: Windows signing goes through the Microsoft Store (free, shows "Fruit Labs"), not SignPath (would show SignPath Foundation); the SignPath form is not to be submitted.
 - 2026-12-11: Free and open source, MIT + TRADEMARK.md like Fruit Design. Release workflow is manual-only so it does not overwrite locally built installers.
 - 2026-12-11: File extension is `.fruitdraw` (user: nothing that sounds like the old engine). `.fdraw`/`.fboard` still open; MCP export accepts `fdraw` as an alias.
 - 2026-12-11: Site claim is "any AI agent that supports MCP" (not "every agent"), because agents without MCP can't connect.
