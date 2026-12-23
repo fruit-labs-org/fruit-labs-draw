@@ -5,6 +5,7 @@ Newest first. App releases are on the [releases page](https://github.com/fruit-l
 ## 1.0.1 - 2026-12-23
 
 - Windows and Linux: opening a `.fruitdraw` file from the file manager now opens that drawing. Before, the app started without it.
+- Linux: installing the `.deb` package now links `.fruitdraw` files to Fruit Draw.
 - Opening the app again brings the open window forward, with the drawing you picked. Before, a second copy could not open your boards and cut off a connected agent.
 - Windows and Linux: tips show Ctrl and Shift, not the Mac symbols.
 - Agents: `set all arrow=round` no longer fails when the board also has shapes that are not arrows.

@@ -50,6 +50,7 @@
       {
         "ext": "fruitdraw",
         "name": "Fruit Draw drawing",
+        "mimeType": "application/x-fruitdraw",
         "role": "Editor"
       }
     ],

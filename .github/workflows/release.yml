@@ -29,6 +29,24 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           xvfb-run -a node scripts/instances.cjs
       - run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Install the package and check that .fruitdraw files open with it (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./release/Fruit-Draw-linux-amd64.deb libglib2.0-bin
+          echo '{}' > /tmp/test.fruitdraw
+          gio info -a standard::fast-content-type /tmp/test.fruitdraw | tee /tmp/type
+          grep -q application/x-fruitdraw /tmp/type
+          gio mime application/x-fruitdraw | tee /tmp/app
+          grep -q fruit-labs-draw.desktop /tmp/app
+      - name: Install the package and check that .fruitdraw files open with it (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process -Wait release/Fruit-Draw-windows-x64.exe -ArgumentList '/S'
+          $id = 'HKCU:', 'HKLM:' | ForEach-Object { (Get-ItemProperty "$_\Software\Classes\.fruitdraw" -ErrorAction SilentlyContinue).'(default)' } | Where-Object { $_ } | Select-Object -First 1
+          $open = 'HKCU:', 'HKLM:' | ForEach-Object { (Get-ItemProperty "$_\Software\Classes\$id\shell\open\command" -ErrorAction SilentlyContinue).'(default)' } | Where-Object { $_ } | Select-Object -First 1
+          "type: $id"; "opens with: $open"
+          if ($open -notmatch 'Fruit Draw\.exe.*%1') { exit 1 }
       - name: Upload to the draft release
         shell: bash
         env:
