@@ -1,5 +1,5 @@
 # Project memory
-_Last updated: 2026-12-11 by Claude_
+_Last updated: 2026-12-23 by Claude_
 
 ## Current goal
 Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP, macOS first, Windows and Linux later.
@@ -29,6 +29,7 @@ Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP
 - Font picker still lists the engine's own font names.
 
 ## Log
+- 2026-12-23: Website fix pass (phone menus, search, layout, build-from-source command). App fixes in src/ (arrow styling, pending question on delete, Connect text) are committed but need an app release (1.0.1). Still open for it: double-clicking a .fruitdraw file on Windows/Linux ignores the file (main.cjs never reads process.argv); no single-instance lock, so a second copy takes over the agent socket. Added `/changelog/` and `/changelog.json`, both built from CHANGELOG.md. Commit 65aab33, pushed and deployed (Worker version 5d8a8ebf), checked live.
 - 2026-12-11: Analysed excalidraw.com in Safari; built app, redesign and MCP; 32/32 smoke checks pass.
 - 2026-12-11: Round 2: multiple boards, save as, PDF + Mermaid export, colour picker, zoom and overlap fixes, one-click agent setup, shape library removed; 47/47 pass.
 - 2026-12-11: Rebranded from "Fruit Board" using the user's brand kit; moved into fruit-labs-org/apps.
