@@ -8,6 +8,8 @@ Fruit Draw v1 (in fruit-labs-org/apps/fruit-labs-draw): offline whiteboard + MCP
 - [ ] Microsoft Store (Windows): app reserved (Store ID 9MTCZG3Q8XPN, publisher "Fruit Labs"). `appx` config, `build/appx/` tiles and `.github/workflows/store.yml` added locally, uncommitted and never built. Needs commit + push (ask), run workflow, upload packages, fill listing, test MCP on a real Windows PC.
 - v1.0.0 is public and https://draw.fruitlabs.online is live (2026-12-11).
 
+- 2026-12-11 Windows test of the appx (Chrome Remote Desktop, loose registration; unzip must URL-decode `%20` names): opens, draws, persists, MCP pipe works. BROKEN: setup path to `mcp.cjs` is under virtualised AppData (really in `%LOCALAPPDATA%\Packages\FruitLabs.FruitDraw_v5qs7dx9e7rcy\LocalCache\Roaming`). Fix: when `process.windowsStore`, write it under the home folder and use an appExecutionAlias as the command (exe under WindowsApps is not launchable from outside; verify). Do not submit before this.
+
 ## Next steps
 1. Test the Intel Mac, Windows and Linux installers on real machines.
 2. Later: Apple signing/notarising and a Windows certificate.
