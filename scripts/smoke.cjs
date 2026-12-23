@@ -141,6 +141,7 @@ app.whenReady().then(async () => {
   const edit = await say("board_draw", { ops: 'arrow n go>spare "next"\nmove spare 600,100\nsize spare 200x100\nlabel spare "Home screen"\nlabel h "Hello"\ncolor email red\nfill pass #123abc\nstyle email dashed\nwidth email bold\nfront email\nlock pass\nunlock pass\ngroup email pass\nungroup email\ndel u' });
   wire = text(await say("board_read"));
   check("agent editing", !edit.isError && /spare rect 600,100 200x100 "Home screen"/.test(wire) && /h text .*"Hello"/.test(wire) && /email rect .*red/.test(wire) && !/ pen /.test(wire) && /n arrow go>spare "next"/.test(wire), `\n${wire}`);
+  check("set all skips shapes a setting does not fit", !(await say("board_draw", { ops: "set all arrow=round" })).isError);
   const rejected = await tool("board_draw", { ops: "rect z 0,900\nbogus x" });
   check("a bad line changes nothing", rejected.isError && !text(await say("board_read")).includes("z rect"));
   check("agent mermaid", !(await say("board_draw", { ops: 'mermaid "flowchart LR\\n  Idea-->Plan-->Build"' })).isError && text(await say("board_read")).includes('"Build"'));
@@ -165,11 +166,14 @@ app.whenReady().then(async () => {
   const renamed = text(await say("boards"));
   check("agent renames", renamed.includes('"Wireframes"') && renamed.includes('"Copy"'), `\n${renamed}`);
   const target = renamed.split("\n").pop().split(" ")[0];
+  const replaced = tool("board_ask", { question: "Still there?" });
+  await sleep(500);
   const removing = tool("boards", { action: "delete", board: target });
   await sleep(900);
   await clickText("Delete");
   const after = text(await removing);
   check("delete asks the user first", !after.includes(target), after);
+  check("a replaced question is answered", text(await replaced).includes("replaced"));
   await say("boards", { action: "open", board: home });
   await sleep(800);
 

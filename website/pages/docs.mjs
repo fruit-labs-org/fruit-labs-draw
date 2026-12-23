@@ -87,7 +87,7 @@ ${callout("warn", "Moved the app later?", `If you move Fruit Draw after connecti
   doc("docs/build/", "Start here", "Build from source", "Fruit Draw is open source, so you can run it or package it yourself.", "Build Fruit Draw from source on macOS, Windows or Linux.", () => `
 <p>The code is on <a href="${REPO}">GitHub</a> under the MIT licence, copyright Fruit Labs. The Fruit Draw name and logo are protected trademarks. You need <b>git</b> and <b>Node.js</b> 22.12 or newer.</p>
 <h2>Run it</h2>
-${code("git clone ${REPO}.git\ncd fruit-labs-draw\nnpm install\nnpm start", "Terminal")}
+${code(`git clone ${REPO}.git\ncd fruit-labs-draw\nnpm install\nnpm start`, "Terminal")}
 <h2>Check it</h2>
 <p>This builds the app, then runs end-to-end checks and a real MCP client test in a hidden window.</p>
 ${code("npm run smoke", "Terminal")}
@@ -302,7 +302,7 @@ ${table(["Key", "Values"], [
   ["<code>font</code>", "<code>hand</code>, <code>normal</code>, <code>code</code>"],
   ["<code>size</code>", "<code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code>"],
   ["<code>align</code> · <code>valign</code>", "<code>left</code>, <code>center</code>, <code>right</code> · <code>top</code>, <code>middle</code>, <code>bottom</code>"],
-  ["<code>arrow</code>", "<code>sharp</code>, <code>round</code>, <code>elbow</code>"],
+  ["<code>arrow</code>", "<code>sharp</code>, <code>round</code>, <code>elbow</code>. Name only arrows and lines here: in version 1.0.0, <code>set all arrow=…</code> fails if the board has anything else"],
   ["<code>start</code> · <code>end</code>", "<code>none</code>, <code>arrow</code>, <code>bar</code>, <code>circle</code>, <code>triangle</code>, <code>diamond</code>"],
   ["<code>link</code>", "a URL, in quotes"],
 ])}

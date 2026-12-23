@@ -109,7 +109,7 @@ export function Connect({ open, onClose, info, onToggle }: Props) {
           <h3>Then try it</h3>
           <CodeBlock code="Read my Fruit Draw, then sketch the architecture of this project on it." title="Prompt" />
           <p className="fb-note">
-            The link between agent and board stays on this Mac. What an agent reads from the board
+            The link between agent and board stays on this computer. What an agent reads from the board
             is sent to that agent's own AI provider, like anything else you give it.
           </p>
         </div>

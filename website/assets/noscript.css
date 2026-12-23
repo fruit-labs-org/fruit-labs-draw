@@ -1,0 +1,6 @@
+/* Loaded only when JavaScript is off: show everything a script would reveal, hide buttons that need one. */
+.tablist, .copy, .search-btn, [data-theme-toggle], .menu-btn { display: none !important; }
+.tabpanel[hidden] { display: block !important; }
+@media (max-width: 860px) {
+  .side { position: static; visibility: visible; transform: none; width: auto; margin: 16px 12px 0; box-shadow: var(--fd-shadow-card); }
+}

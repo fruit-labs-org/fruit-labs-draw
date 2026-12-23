@@ -15,7 +15,7 @@ const yours = [
   ["Shapes", "tangerine", "17 drawing tools", "Pen, text, sticky notes, boxes, circles, diamonds, arrows, frames, images, fill, lasso and a laser pointer."],
   ["Sparkles", "grape", "Sketch to shape", "Draw a rough circle or box and it becomes a clean one."],
   ["Workflow", "blueberry", "Diagrams from text", "Paste Mermaid and get an editable diagram. Export it back to Mermaid too."],
-  ["LayoutGrid", "kiwi", "Many boards", "Every board saves itself as you work. Open, copy and rename them from one list."],
+  ["LayoutGrid", "kiwi", "Many boards", "Every board saves itself as you work. Open or delete them from one list."],
   ["PanelsTopLeft", "cherry", "Toolbar anywhere", "Left, right, top or bottom. Hide tools you never use and reorder the rest."],
   ["Languages", "plum", "Your language", "Light, dark or system theme, and the menus in dozens of languages."],
 ];

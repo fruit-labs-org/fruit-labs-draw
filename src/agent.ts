@@ -174,6 +174,7 @@ export const drawOps = async (api: ExcalidrawImperativeAPI, source: string, read
       own({ [`${key}Arrowhead`]: value === "none" ? null : value });
     } else if (key === "arrow") {
       if (!["sharp", "round", "elbow"].includes(value)) throw new Error("arrow must be sharp|round|elbow");
+      if (e.type !== "arrow" && e.type !== "line") return; // "set all" also reaches shapes
       const [dx, dy] = e.points[e.points.length - 1];
       own({
         roundness: value === "round" ? { type: 2 } : null,

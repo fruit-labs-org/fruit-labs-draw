@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages, GROUPS } from "./content.mjs";
+import { changelog } from "./changelog.mjs";
 import { esc, icon, REPO, scribble } from "./lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -53,15 +54,18 @@ const layout = (page) => {
   const raw = page.body(root, release);
   const { body, heads } = isDoc ? withIds(raw) : { body: raw, heads: [] };
   const top = [["docs/", "Docs", path.startsWith("docs/") && !path.startsWith("docs/connect/")], ["docs/connect/", "Connect an agent", path.startsWith("docs/connect/")], ["download/", "Download", path === "download/"]];
+  const link = ([href, name, on]) => `<a href="${root}${href}"${on ? ' aria-current="page"' : ""}>${name}</a>`;
+  // On small screens the header links live in this menu; the docs list only exists on docs pages.
+  const siteLinks = `<div class="side-site">${[["", "Home", kind === "home"], ...top, ["changelog/", "Changelog", path === "changelog/"]].filter(([, , on]) => !isDoc || !on).map(link).join("")}<a href="${REPO}">GitHub</a></div>`;
   const main = isDoc ? `<div class="layout">
-<nav class="side" id="side" aria-label="Documentation">${sidebar(root, path)}</nav>
+<nav class="side" id="side" aria-label="Documentation">${siteLinks}${sidebar(root, path)}</nav>
 <main id="main" tabindex="-1">
 <div class="phead on-${page.color || "tangerine"}">${scribble()}<p class="crumb">Docs · ${page.group}</p><h1>${page.nav}</h1>${page.lead ? `<p class="lead">${page.lead}</p>` : ""}</div>
 <article class="prose">${body}</article>
 ${pager(root, path)}
 </main>
 ${heads.length > 1 ? `<nav class="toc" aria-label="On this page"><p>On this page</p>${heads.map((h) => `<a href="#${h.id}">${esc(h.text)}</a>`).join("")}</nav>` : "<span></span>"}
-</div>` : `<main id="main" tabindex="-1" class="${kind === "home" ? "home" : "page"}">${body}</main>`;
+</div>` : `<nav class="side site-only" id="side" aria-label="Menu">${siteLinks}</nav><main id="main" tabindex="-1" class="${kind === "home" ? "home" : "page"}">${body}</main>`;
 
   return `<!doctype html>
 <html lang="en" data-root="${root}">
@@ -81,16 +85,17 @@ ${heads.length > 1 ? `<nav class="toc" aria-label="On this page"><p>On this page
 <meta name="theme-color" content="#FF5A36">
 <link rel="preload" href="${root}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/tokens.css"><link rel="stylesheet" href="${root}assets/site.css">
+<noscript><link rel="stylesheet" href="${root}assets/noscript.css"></noscript>
 </head>
 <body class="${isDoc ? "is-doc" : ""}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  ${isDoc ? `<button type="button" class="icon-btn menu-btn" data-menu aria-controls="side" aria-expanded="false" aria-label="Open the docs menu">${icon("Menu")}</button>` : ""}
+  <button type="button" class="icon-btn menu-btn" data-menu aria-controls="side" aria-expanded="false" aria-label="Menu">${icon("Menu")}</button>
   <a class="brand" href="${root}" aria-label="Fruit Draw home">${logo(root)}</a>
   <nav class="top-nav" aria-label="Main">${top.map(([href, name, on]) => `<a class="top-link" href="${root}${href}"${on ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
   <span class="top-end">
-    <button type="button" class="icon-btn search-btn" data-search aria-label="Search the docs (⌘K)">${icon("Search", 18)}<span>Search</span><kbd>⌘K</kbd></button>
-    <a class="icon-btn" href="${REPO}" aria-label="Fruit Draw on GitHub" title="Source code on GitHub">${icon("Code", 18)}</a>
+    <button type="button" class="icon-btn search-btn" data-search aria-label="Search the docs">${icon("Search", 18)}<span>Search</span><kbd aria-hidden="true" data-keys="⌘K"></kbd></button>
+    <a class="icon-btn repo-btn" href="${REPO}" aria-label="Fruit Draw on GitHub" title="Source code on GitHub">${icon("Code", 18)}</a>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch light or dark">${icon("Moon", 18)}</button>
     <a class="btn small" href="${root}download/">${icon("Download", 16)}<span>Download</span></a>
   </span>
@@ -99,15 +104,15 @@ ${main}
 <footer class="foot">
   <div class="foot-brand">${logo(root, 30)}<p>Sketch ideas. Build diagrams.<br>A free and open source, offline whiteboard that any AI agent with MCP can draw on.</p><p class="small">Version ${version} · © Fruit Labs.</p><p class="small"><a href="${REPO}/blob/main/LICENSE">MIT licence</a>, © Fruit Labs. The Fruit Draw name and logo are protected trademarks.</p></div>
   <nav aria-label="Footer">
-    <div><strong>Product</strong><a href="${root}">Home</a><a href="${root}download/">Download</a><a href="${root}docs/privacy/">Privacy</a></div>
+    <div><strong>Product</strong><a href="${root}">Home</a><a href="${root}download/">Download</a><a href="${root}changelog/">Changelog</a><a href="${root}docs/privacy/">Privacy</a></div>
     <div><strong>Docs</strong><a href="${root}docs/">Getting started</a><a href="${root}docs/shortcuts/">Shortcuts</a><a href="${root}docs/faq/">FAQ</a></div>
     <div><strong>Open source</strong><a href="${REPO}">GitHub</a><a href="${REPO}/releases">Releases</a><a href="${root}docs/build/">Build from source</a><a href="${REPO}/blob/main/LICENSE">MIT licence</a></div>
     <div><strong>Agents</strong><a href="${root}docs/connect/">Connect an agent</a><a href="${root}docs/agents/">What agents can do</a><a href="${root}docs/board-language/">Board language</a></div>
   </nav>
 </footer>
 <dialog class="search" aria-label="Search the docs">
-  <form method="dialog" class="search-box">${icon("Search", 18)}<input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button class="icon-btn" aria-label="Close search">${icon("X", 18)}</button></form>
-  <div class="results" role="listbox" aria-label="Results"></div>
+  <form method="dialog" class="search-box">${icon("Search", 18)}<input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="search-results"><button class="icon-btn" aria-label="Close search">${icon("X", 18)}</button></form>
+  <div class="results" id="search-results" role="listbox" aria-label="Results"></div>
 </dialog>
 <script src="${root}assets/site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6bd46cb060b84a7b9a60c5efa467e4aa"}'></script><!-- End Cloudflare Web Analytics -->
@@ -121,11 +126,13 @@ const index = [];
 for (const page of pages) {
   mkdirSync(join(out, page.path), { recursive: true });
   const html = layout(page);
+  if (html.includes("${")) throw new Error(`${page.path || "home"}: an unfilled \${…} is in the page text`);
   writeFileSync(join(out, page.path, "index.html"), html);
-  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>")).replace(/<nav class="pager"[\s\S]*?<\/nav>/, "");
   const sections = [...main.matchAll(/<h2 id="([^"]+)">[\s\S]*?<\/a>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: plain(m[2]) }));
-  index.push({ title: page.nav || page.title, group: page.group || "", path: page.path, sections, text: plain(main).slice(0, 4000) });
+  index.push({ title: page.nav || page.title, group: page.group || "", path: page.path, sections, text: plain(main.replace(/<a class="anchor"[\s\S]*?<\/a>/g, "")) });
 }
+writeFileSync(join(out, "changelog.json"), JSON.stringify(changelog(version), null, 2) + "\n");
 writeFileSync(join(out, "search.json"), JSON.stringify(index));
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${SITE}/${p.path}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -133,5 +140,5 @@ cpSync(join(out, "assets/_headers"), join(out, "_headers"));
 // Served for any unknown address, at any depth, so its links start at the site root.
 writeFileSync(join(out, "404.html"), layout({ path: "", kind: "page", title: "Page not found | Fruit Draw", description: "This page does not exist.",
   body: () => `<section class="phead big on-tangerine"><h1>Page not found</h1><p class="lead">That address has nothing on it.</p></section><p class="more"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/download/">Download</a></p>` })
-  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/(href|src)="\.\//g, '$1="/').replace('data-root="./"', 'data-root="/"'));
+  .replace(/<meta property="og:url"[^>]*>/, "").replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/(href|src)="\.\//g, '$1="/').replace('data-root="./"', 'data-root="/"'));
 console.log(`built ${pages.length} pages into website/out (downloads from ${release})`);

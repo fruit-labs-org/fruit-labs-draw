@@ -1,7 +1,8 @@
 // Every page of the site, in order. Docs pages are in pages/docs.mjs, the homepage in pages/home.mjs.
 import { home } from "./pages/home.mjs";
 import { docPages, GROUPS } from "./pages/docs.mjs";
-import { icon, logoMark, REPO, scribble } from "./lib.mjs";
+import { entries } from "./changelog.mjs";
+import { esc, icon, logoMark, REPO, scribble } from "./lib.mjs";
 
 export { GROUPS };
 
@@ -46,4 +47,22 @@ ${PLATFORMS.map((p) => `<div class="card platform"><div class="platform-head"><s
 </section>`,
 };
 
-export const pages = [home, download, ...docPages];
+const day = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const inline = (text) => esc(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+const changes = {
+  path: "changelog/", kind: "page", title: "Changelog | Fruit Draw",
+  description: "What changed in Fruit Draw and on its website, newest first.",
+  body: () => `
+<section class="phead big on-tangerine">${scribble()}
+  <h1>Changelog</h1>
+  <p class="lead">What changed in the app and on this website, newest first.</p>
+</section>
+<div class="prose changelog">
+${entries.map((e) => `<section><h2>${e.version}</h2>${e.date ? `<p class="when"><time datetime="${e.date}">${day(e.date)}</time></p>` : `<p class="when">Not released yet</p>`}
+<ul>${e.source.map((c) => `<li>${inline(c)}</li>`).join("")}</ul></section>`).join("\n")}
+</div>
+<p class="more"><a href="${REPO}/releases">All releases ${icon("ArrowRight", 16)}</a></p>`,
+};
+
+export const pages = [home, download, changes, ...docPages];

@@ -269,7 +269,10 @@ export default function App() {
     },
     confirm: (text) =>
       new Promise((resolve) =>
-        setQuestion({ question: text, options: ["Delete", "Keep"], answer: (reply) => resolve(reply === "Delete") })),
+        setQuestion((current) => {
+          current?.answer("(replaced by a newer question)");
+          return { question: text, options: ["Delete", "Keep"], answer: (reply) => resolve(reply === "Delete") };
+        })),
     setTheme: setThemePref,
     setToolbar: (place) => {
       setHidden(place === "hidden");
