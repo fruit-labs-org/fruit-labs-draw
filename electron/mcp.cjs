@@ -105,7 +105,7 @@ readline.createInterface({ input: process.stdin }).on("line", async (line) => {
     send({ id, result: {
       protocolVersion: params?.protocolVersion || "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: "fruit-draw", version: "1.0.0" },
+      serverInfo: { name: "fruit-draw", version: "1.0.1" },
     } });
   } else if (method === "ping") {
     send({ id, result: {} });

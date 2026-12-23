@@ -5,9 +5,14 @@ const path = require("path");
 const bridge = require("./bridge.cjs");
 const agents = require("./agents.cjs");
 const exporter = require("./exporter.cjs");
+const openArgs = require("./open-args.cjs");
 
 app.setName("Fruit Draw");
 if (process.env.FRUIT_DRAW_DATA) app.setPath("userData", process.env.FRUIT_DRAW_DATA);
+// One app per data folder: a second copy would lock the boards and take over the agent
+// socket. It hands its file to the first copy (see "second-instance") and closes.
+const FIRST = app.requestSingleInstanceLock();
+if (!FIRST) app.quit();
 const HIDDEN = process.env.FRUIT_DRAW_HIDDEN === "1"; // automated tests
 const DIST = path.join(__dirname, "..", "dist");
 const MIME = {
@@ -39,7 +44,7 @@ protocol.registerSchemesAsPrivileged([
 
 let win = null;
 let ready = false;
-let queuedFile = null;
+let queuedFile = openArgs(process.argv, process.cwd());
 
 const sendFile = async (file) => {
   if (!ready || !win) {
@@ -125,7 +130,19 @@ app.on("open-file", (event, file) => {
   }
 });
 
+app.on("second-instance", (_event, argv, cwd) => {
+  const file = openArgs(argv, cwd);
+  if (file) sendFile(file);
+  if (!app.isReady()) return;
+  if (!win) createWindow();
+  else if (!HIDDEN) {
+    if (win.isMinimized()) win.restore();
+    win.focus();
+  }
+});
+
 app.whenReady().then(() => {
+  if (!FIRST) return;
   lockDownNetwork();
   // A packaged app takes its icon from the bundle.
   if (!app.isPackaged && app.dock && !HIDDEN) app.dock.setIcon(path.join(__dirname, "..", "build", "icon-dock.png"));

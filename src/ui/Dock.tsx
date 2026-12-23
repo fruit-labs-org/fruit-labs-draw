@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Dock as DockSide } from "../prefs";
 import { ColorPanel, type ColorTarget } from "./Colors";
 import { TOOLS, type ToolId } from "./tools";
+import { keys } from "../keys";
 
 type Props = {
   side: DockSide;
@@ -47,7 +48,7 @@ export function Dock({ side, order, off, active, locked, onPick, onLock, onHide,
   const shown = enabled.slice(0, count);
   const rest = [...enabled.slice(count), ...tools.filter((tool) => off.includes(tool.id))];
   const button = ({ id, label, key, Icon }: (typeof TOOLS)[number]) => (
-    <Tooltip key={id} content={label} shortcut={key || undefined}>
+    <Tooltip key={id} content={label} shortcut={key ? keys(key) : undefined}>
       <IconButton
         size="md"
         data-tool={id}
@@ -89,7 +90,7 @@ export function Dock({ side, order, off, active, locked, onPick, onLock, onHide,
           variant={more || rest.some((tool) => tool.id === active) ? "tinted" : "plain"}
           onClick={() => { setPicking(null); setMore(!more); }} />
       )}
-      <IconButton size="md" variant="plain" label="Hide toolbar (⌘\)"
+      <IconButton size="md" variant="plain" label={`Hide toolbar (${keys("⌘\\")})`}
         icon={<PanelLeftClose size={16} />} onClick={onHide} />
       {more && <div className="fb-float fb-more">{rest.map(button)}</div>}
       {picking && <ColorPanel target={picking} value={picking === "stroke" ? stroke : background}

@@ -1,13 +1,13 @@
 {
   "name": "fruit-labs-draw",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sketch ideas. Build diagrams. Offline, with an MCP link for coding agents.",
   "main": "electron/main.cjs",
   "scripts": {
     "fonts": "node scripts/copy-fonts.cjs",
     "build": "npm run fonts && tsc --noEmit && vite build",
     "start": "npm run build && electron .",
-    "smoke": "npm run build && electron scripts/smoke.cjs",
+    "smoke": "npm run build && node scripts/instances.cjs && electron scripts/smoke.cjs",
     "dist": "npm run build && electron-builder",
     "site": "node website/build.mjs",
     "site:shots": "npm run build && electron scripts/shots.cjs"

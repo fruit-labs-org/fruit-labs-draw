@@ -302,7 +302,7 @@ ${table(["Key", "Values"], [
   ["<code>font</code>", "<code>hand</code>, <code>normal</code>, <code>code</code>"],
   ["<code>size</code>", "<code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code>"],
   ["<code>align</code> · <code>valign</code>", "<code>left</code>, <code>center</code>, <code>right</code> · <code>top</code>, <code>middle</code>, <code>bottom</code>"],
-  ["<code>arrow</code>", "<code>sharp</code>, <code>round</code>, <code>elbow</code>. Name only arrows and lines here: in version 1.0.0, <code>set all arrow=…</code> fails if the board has anything else"],
+  ["<code>arrow</code>", "<code>sharp</code>, <code>round</code>, <code>elbow</code>. Applies to arrows and lines; version 1.0.0 also needs the board to have nothing else"],
   ["<code>start</code> · <code>end</code>", "<code>none</code>, <code>arrow</code>, <code>bar</code>, <code>circle</code>, <code>triangle</code>, <code>diamond</code>"],
   ["<code>link</code>", "a URL, in quotes"],
 ])}

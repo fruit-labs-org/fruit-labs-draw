@@ -2,9 +2,11 @@
 
 Newest first. App releases are on the [releases page](https://github.com/fruit-labs-org/fruit-labs-draw/releases). "Website" entries are changes to draw.fruitlabs.online, not app versions.
 
-## Unreleased
+## 1.0.1 - 2026-12-23
 
-- Added packaging for the Microsoft Store. It is not in the store yet.
+- Windows and Linux: opening a `.fruitdraw` file from the file manager now opens that drawing. Before, the app started without it.
+- Opening the app again brings the open window forward, with the drawing you picked. Before, a second copy could not open your boards and cut off a connected agent.
+- Windows and Linux: tips show Ctrl and Shift, not the Mac symbols.
 - Agents: `set all arrow=round` no longer fails when the board also has shapes that are not arrows.
 - Agents: a question on the board now gets an answer straight away when a delete request takes its place, instead of leaving the agent waiting.
 - The Connect panel now says the link stays on "this computer", not "this Mac".

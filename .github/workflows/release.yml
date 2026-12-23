@@ -20,6 +20,14 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run build
+      - name: Test opening files and a second copy
+        if: runner.os != 'Linux'
+        run: node scripts/instances.cjs
+      - name: Test opening files and a second copy (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run -a node scripts/instances.cjs
       - run: npx electron-builder ${{ matrix.args }} --publish never
       - name: Upload to the draft release
         shell: bash

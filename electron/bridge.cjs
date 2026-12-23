@@ -62,7 +62,8 @@ const start = (getWindow) => {
 };
 
 const stop = () => {
-  server?.close();
+  if (!server) return;
+  server.close();
   server = null;
   fs.rmSync(socketPath(), { force: true });
 };

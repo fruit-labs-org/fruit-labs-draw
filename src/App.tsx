@@ -13,6 +13,7 @@ import logo from "./assets/symbol.svg";
 import { APP_NAME } from "./brand";
 import { exportMermaid, exportPdf } from "./export";
 import { parseFile, pickFile, rememberFile, saveFile } from "./files";
+import { keys } from "./keys";
 import type { AgentInfo } from "./global";
 import { useStored, type Dock as DockSide } from "./prefs";
 import {
@@ -199,7 +200,7 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [api, setHidden]);
 
-  // Drawings opened from Finder.
+  // Drawings opened from Finder, Explorer or a Linux file manager.
   useEffect(() => {
     if (!api) return;
     return window.desktop?.onOpenFile((name, contents) => shortcuts.current.drop(name, contents));
@@ -330,7 +331,7 @@ export default function App() {
     setReply("");
   };
   const action = (label: string, icon: React.ReactNode, onClick: () => void, shortcut?: string, placement: "top" | "bottom" = "bottom") => (
-    <Tooltip content={label} shortcut={shortcut} placement={placement}>
+    <Tooltip content={label} shortcut={shortcut && keys(shortcut)} placement={placement}>
       <IconButton size="md" variant="plain" label={label} icon={icon} onClick={onClick} />
     </Tooltip>
   );
@@ -398,7 +399,7 @@ export default function App() {
           </div>
           {hidden ? (
             <button className="fb-float fb-restore" onClick={() => setHidden(false)}>
-              <PanelLeftOpen size={16} /> Tools <kbd>⌘\</kbd>
+              <PanelLeftOpen size={16} /> Tools <kbd>{keys("⌘\\")}</kbd>
             </button>
           ) : (
             <Dock side={dock} order={order} off={off} active={view.tool} locked={view.locked}
