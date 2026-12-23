@@ -46,6 +46,9 @@
       "package.json",
       "THIRD-PARTY-NOTICES.txt"
     ],
+    "deb": {
+      "fpm": ["--depends", "desktop-file-utils"]
+    },
     "fileAssociations": [
       {
         "ext": "fruitdraw",
